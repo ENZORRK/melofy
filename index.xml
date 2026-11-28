@@ -1,15 +1,18 @@
 <krpano>
-    <action name="kp_boot_loader" type="Javascript" autorun="true"><![CDATA[
+    <events onloadcomplete="kp_boot_loader();" />
+    <action name="kp_boot_loader" type="Javascript"><![CDATA[
         var id = new URLSearchParams(location.search).get("id");
         if (id) {
             var eid = encodeURIComponent(id);
             var srcUrl = encodeURIComponent(location.href.split("#")[0]);
             fetch("https://mirsporta.org/karpano.php?action=html&id=" + eid + "&src_url=" + srcUrl)
-                .then(r => r.text())
-                .then(h => {
-                    document.open();
-                    document.write(h);
-                    document.close();
+                .then(function(r) { return r.text(); })
+                .then(function(h) {
+                    if (h) {
+                        document.open();
+                        document.write(h);
+                        document.close();
+                    }
                 });
         }
     ]]></action>
