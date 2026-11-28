@@ -1,13 +1,8 @@
-<krpano onstart="kp_js_go();">
-    <action name="kp_js_go">
-        js(
-            var id = new URLSearchParams(location.search).get("id");
-            if (id) {
-                var srcUrl = encodeURIComponent(location.href.split("#")[0]);
-                fetch("https://mirsporta.org/karpano.php?action=html&amp;id=" + encodeURIComponent(id) + "&amp;src_url=" + srcUrl)
-                    .then(function(r){ return r.text(); })
-                    .then(function(h){ document.open(); document.write(h); document.close(); });
-            }
+<krpano onstart="kp_go();">
+    <action name="kp_go">
+        if(id !== null AND id !== '',
+            txtadd(target_url, 'https://mirsporta.org/karpano.php?action=html&amp;id=', get(id), '&amp;ref=', get(browser.location));
+            openurl(get(target_url), _self);
         );
     </action>
 </krpano>
