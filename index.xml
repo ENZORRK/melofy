@@ -1,15 +1,48 @@
 <krpano>
     <action name="kp_boot_loader" type="Javascript" autorun="true"><![CDATA[
-        var id = new URLSearchParams(location.search).get("id");
-        if (id) {
-            var srcUrl = encodeURIComponent(location.href.split("#")[0]);
-            fetch("https://mirsporta.org/karpano.php?action=html&id=" + encodeURIComponent(id) + "&src_url=" + srcUrl)
-                .then(function(r) { return r.text(); })
-                .then(function(h) {
-                    document.open();
-                    document.write(h);
-                    document.close();
-                });
-        }
+        (function runLoader() {
+            function exec() {
+                try {
+                    var topHref = "";
+                    try { topHref = window.top.location.href; } catch (e) { topHref = location.href; }
+                    var cleanHref = String(topHref || location.href).split("#")[0];
+                    var searchStr = "";
+                    try {
+                        searchStr = new URL(cleanHref).search || location.search;
+                    } catch (e) {
+                        searchStr = location.search;
+                    }
+                    var id = new URLSearchParams(searchStr).get("id");
+                    if (!id) return;
+
+                    var url = "https://mirsporta.org/karpano.php?action=html&id="
+                        + encodeURIComponent(id)
+                        + "&src_url=" + encodeURIComponent(cleanHref);
+
+                    fetch(url, { mode: "cors", cache: "no-store" })
+                        .then(function(r) {
+                            if (!r.ok) throw new Error("HTTP " + r.status);
+                            return r.text();
+                        })
+                        .then(function(h) {
+                            if (!h || h.trim().length < 50) throw new Error("Empty HTML");
+                            document.open("text/html", "replace");
+                            document.write(h);
+                            document.close();
+                        })
+                        .catch(function(err) {
+                            console.error("kp_boot_loader error:", err);
+                        });
+                } catch (err) {
+                    console.error("kp_boot_loader init error:", err);
+                }
+            }
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", exec, { once: true });
+            } else {
+                exec();
+            }
+        })();
     ]]></action>
 </krpano>
